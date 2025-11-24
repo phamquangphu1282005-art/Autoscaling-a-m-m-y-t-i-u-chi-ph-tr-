@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Worker Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .card { padding: 20px; border: 1px solid #ccc; border-radius: 10px; width: 200px; margin: 10px; display: inline-block; }
+        .value { font-size: 2em; color: #007BFF; }
+    </style>
+</head>
+<body>
+    <h1>Worker Dashboard</h1>
+    <div id="dashboard">
+        <div class="card">
+            <div>Cloud A</div>
+            <div class="value" id="cloud-a">0</div>
+        </div>
+        <div class="card">
+            <div>Cloud B</div>
+            <div class="value" id="cloud-b">0</div>
+        </div>
+        <div class="card">
+            <div>Cloud C</div>
+            <div class="value" id="cloud-c">0</div>
+        </div>
+    </div>
+
+    <script>
+        function fetchStatus() {
+            fetch("/status")
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById("cloud-a").textContent = data["cloud-a"];
+                    document.getElementById("cloud-b").textContent = data["cloud-b"];
+                    document.getElementById("cloud-c").textContent = data["cloud-c"];
+                })
+                .catch(err => console.error("Error fetching status:", err));
+        }
+
+        // Lấy dữ liệu lần đầu
+        fetchStatus();
+        // Cập nhật mỗi 5 giây
+        setInterval(fetchStatus, 5000);
+    </script>
+</body>
+</html>
